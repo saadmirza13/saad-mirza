@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#0d0205] text-white flex flex-col items-center justify-center relative overflow-hidden font-sans p-4 select-none">
+
+  <!-- Background Glow Effects -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-red-900/30 blur-[100px] rounded-full pointer-events-none"></div>
+
+  <!-- Confetti Celebration Banner -->
+  <div id="confetti" class="hidden fixed inset-0 pointer-events-none z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+    <div class="animate-bounce text-3xl font-bold text-pink-300">🎉 ✨ Happy Birthday! 💖 🎂</div>
+  </div>
+
+  <!-- STEP 1: PASSCODE SCREEN -->
+  <div id="step-passcode" class="w-full max-w-[320px] bg-[#16060a]/90 border border-red-900/40 rounded-3xl p-6 shadow-2xl flex flex-col items-center relative z-10">
+    <div class="w-14 h-14 rounded-full border border-pink-500/30 overflow-hidden mb-3 p-0.5">
+      <img src="./images.jpg"w-full h-full object-cover rounded-full" />
+    </div>
+
+    <h2 class="tracking-widest text-base font-light text-pink-100 uppercase mb-1">LOCKED</h2>
+    <button onclick="toggleHint(true)" class="text-xs text-zinc-400 hover:text-pink-300 transition-colors mb-6 text-center underline underline-offset-4">
+      Hint - Click on picture to know passkey !
+    </button>
+
+    <!-- Passcode Dots -->
+    <div class="flex gap-4 mb-8" id="dots-container">
+      <div class="dot w-3.5 h-3.5 rounded-full border border-pink-500/50"></div>
+      <div class="dot w-3.5 h-3.5 rounded-full border border-pink-500/50"></div>
+      <div class="dot w-3.5 h-3.5 rounded-full border border-pink-500/50"></div>
+      <div class="dot w-3.5 h-3.5 rounded-full border border-pink-500/50"></div>
+    </div>
+
+    <!-- Keypad -->
+    <div class="grid grid-cols-3 gap-3 w-full max-w-[220px]">
+      <button onclick="pressKey('1')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">1</button>
+      <button onclick="pressKey('2')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">2</button>
+      <button onclick="pressKey('3')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">3</button>
+      <button onclick="pressKey('4')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">4</button>
+      <button onclick="pressKey('5')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">5</button>
+      <button onclick="pressKey('6')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">6</button>
+      <button onclick="pressKey('7')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">7</button>
+      <button onclick="pressKey('8')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">8</button>
+      <button onclick="pressKey('9')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">9</button>
+      <button onclick="backspace()" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-200 text-sm active:scale-95 transition">⌫</button>
+      <button onclick="pressKey('0')" class="h-11 rounded-xl bg-pink-950/20 border border-pink-900/30 hover:bg-pink-900/40 text-pink-100 font-medium text-lg active:scale-95 transition">0</button>
+    </div>
+
+    <!-- Hint Modal -->
+    <div id="hint-modal" class="hidden absolute inset-0 bg-[#120407] rounded-3xl p-4 flex flex-col items-center justify-between border border-pink-500/30 z-20">
+      <div class="w-full flex justify-end">
+        <button onclick="toggleHint(false)" class="text-zinc-400 hover:text-white p-1">✕</button>
+      </div>
+      <div class="w-40 h-40 rounded-2xl overflow-hidden border border-pink-500/20">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Hint" class="w-full h-full object-cover" />
+      </div>
+      <div class="bg-pink-950/60 border border-pink-500/30 px-4 py-1.5 rounded-full text-xs text-pink-200 tracking-wider">
+        PASSKEY - 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: LOADING SCREEN -->
+  <div id="step-loading" class="hidden flex flex-col items-center z-10">
+    <div class="text-4xl mb-4 animate-bounce">🐼</div>
+    <p class="text-zinc-300 font-light tracking-wide text-sm mb-2">Loading something special...</p>
+    <span class="text-[10px] text-pink-400/70 uppercase tracking-widest">✦ JUST FOR YOU ✦</span>
+  </div>
+
+  <!-- STEP 3: WELCOME SCREEN -->
+  <div id="step-welcome" class="hidden flex flex-col items-center z-10 text-center px-4 max-w-sm">
+    <div class="text-3xl mb-4">💤</div>
+    <h1 class="text-2xl font-serif text-pink-100 mb-2">It's Your Special Day 🌸</h1>
+    <p class="text-xs text-zinc-400 mb-8">I made something special for you...</p>
+    <button onclick="showStep('age')" class="px-6 py-2.5 rounded-full border border-pink-500/40 bg-pink-950/30 hover:bg-pink-900/50 text-xs tracking-widest uppercase text-pink-200 transition active:scale-95">START ➔</button>
+  </div>
+
+  <!-- STEP 4: AGE COUNTER -->
+  <div id="step-age" class="hidden flex flex-col items-center z-10 text-center px-4 max-w-sm">
+    <div class="text-3xl mb-4">🐱</div>
+    <h1 class="text-2xl font-serif text-pink-100 mb-2">Happy Birthday My Girl 🎀</h1>
+    <p class="text-xs text-zinc-400 mb-8">You have completed</p>
+    <div class="flex gap-6 mb-10">
+      <div class="flex flex-col items-center"><span class="text-3xl font-light text-pink-200">17</span><span class="text-[10px] text-zinc-500 tracking-widest mt-1">YEARS</span></div>
+      <div class="flex flex-col items-center"><span class="text-3xl font-light text-pink-200">0</span><span class="text-[10px] text-zinc-500 tracking-widest mt-1">MONTHS</span></div>
+      <div class="flex flex-col items-center"><span class="text-3xl font-light text-pink-200">0</span><span class="text-[10px] text-zinc-500 tracking-widest mt-1">DAYS</span></div>
+    </div>
+    <button onclick="showStep('gallery')" class="px-6 py-2 rounded-full border border-pink-500/40 bg-pink-950/30 hover:bg-pink-900/50 text-xs tracking-widest uppercase text-pink-200 transition active:scale-95">NEXT ➔</button>
+  </div>
+
+  <!-- STEP 5: GALLERY -->
+  <div id="step-gallery" class="hidden flex flex-col items-center z-10 text-center w-full max-w-sm px-4">
+    <h2 class="text-xl font-serif text-pink-100 mb-1">Special Memories</h2>
+    <p class="text-[10px] text-zinc-400 tracking-wider mb-6">Swipe for more ✦</p>
+    <div class="flex overflow-x-auto gap-4 w-full p-2 snap-x snap-mandatory mb-8">
+      <div class="flex-shrink-0 w-60 h-80 rounded-2xl overflow-hidden border border-pink-500/30 snap-center shadow-lg"><img src="./5.jpg" class="w-full h-full object-cover"></div>
+      <div class="flex-shrink-0 w-60 h-80 rounded-2xl overflow-hidden border border-pink-500/30 snap-center shadow-lg"><img src="./OIP.jpg" class="w-full h-full object-cover"></div>
+      <div class="flex-shrink-0 w-60 h-80 rounded-2xl overflow-hidden border border-pink-500/30 snap-center shadow-lg"><img src="./images (1).jpg" class="w-full h-full object-cover"></div>
+    </div>
+    <button onclick="showStep('letter')" class="px-6 py-2.5 rounded-full border border-pink-500/40 bg-pink-950/30 hover:bg-pink-900/50 text-xs tracking-widest uppercase text-pink-200 transition active:scale-95">💌 ... MESSAGE</button>
+  </div>
+
+  <!-- STEP 6: LETTER -->
+  <div id="step-letter" class="hidden flex flex-col items-center z-10 text-center w-full max-w-xs px-2">
+    <div id="letter-closed" class="flex flex-col items-center">
+      <h2 class="text-xl font-serif text-pink-100 mb-1">A Letter, Just For You</h2>
+      <p class="text-[10px] text-zinc-400 tracking-wider mb-8">Tap the heart to reveal your message...</p>
+      <button onclick="toggleLetter(true)" class="w-20 h-20 rounded-full border border-pink-500/30 bg-pink-950/20 flex items-center justify-center hover:border-pink-400 transition active:scale-95 mb-4">
+        <span class="text-2xl">🤍</span>
+      </button>
+      <span class="text-[9px] uppercase tracking-widest text-zinc-500">TAP TO OPEN</span>
+    </div>
+
+    <div id="letter-open" class="hidden bg-[#18080c] border border-pink-500/30 rounded-3xl p-6 text-left relative shadow-2xl w-full">
+      <button onclick="toggleLetter(false)" class="absolute top-4 right-4 text-zinc-500 hover:text-white text-sm">✕</button>
+      <div class="text-xs text-pink-300 font-serif mb-1">JUST FOR YOU ✦</div>
+      <p class="text-[10px] text-zinc-500 mb-4">From my heart to yours -</p>
+      <h3 class="text-sm font-semibold text-pink-100 mb-2">Happy Birthday, Love ❤️</h3>
+      <p class="text-xs text-zinc-300 leading-relaxed font-light mb-6">
+        You are the most beautiful part of my life, and I'm so lucky to have you. Your smile makes my days better, and your presence makes everything feel special.
+        <br /><br />
+        <span class="text-pink-200">Always stay happy - because your happiness means a lot to me.</span>
+      </p>
+      <div class="flex gap-2">
+        <button onclick="triggerCelebrate()" class="flex-1 py-2 rounded-xl bg-pink-950/40 border border-pink-500/40 text-[10px] tracking-wider text-pink-200 hover:bg-pink-900/60 transition active:scale-95">CELEBRATE 🎉</button>
+        <button onclick="restartApp()" class="flex-1 py-2 rounded-xl bg-zinc-900/50 border border-zinc-800 text-[10px] tracking-wider text-zinc-400 hover:bg-zinc-800 transition active:scale-95">RESTART ↺</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let passcode = '';
+    const CORRECT_PASSCODE = '2026';
+
+    function updateDots() {
+      const dots = document.querySelectorAll('#dots-container .dot');
+      dots.forEach((dot, idx) => {
+        if (idx < passcode.length) {
+          dot.classList.add('bg-pink-500', 'shadow-[0_0_10px_#ec4899]');
+        } else {
+          dot.classList.remove('bg-pink-500', 'shadow-[0_0_10px_#ec4899]');
+        }
+      });
+    }
+
+    function pressKey(num) {
+      if (passcode.length < 4) {
+        passcode += num;
+        updateDots();
+        if (passcode.length === 4) {
+          if (passcode === CORRECT_PASSCODE) {
+            setTimeout(() => {
+              showStep('loading');
+              setTimeout(() => showStep('welcome'), 2500);
+            }, 300);
+          } else {
+            setTimeout(() => {
+              alert('Galat Passcode! Hint dekhein 😉');
+              passcode = '';
+              updateDots();
+            }, 300);
+          }
+        }
+      }
+    }
+
+    function backspace() {
+      passcode = passcode.slice(0, -1);
+      updateDots();
+    }
+
+    function toggleHint(show) {
+      document.getElementById('hint-modal').classList.toggle('hidden', !show);
+    }
+
+    function showStep(stepName) {
+      const steps = ['passcode', 'loading', 'welcome', 'age', 'gallery', 'letter'];
+      steps.forEach(s => {
+        document.getElementById(`step-${s}`).classList.add('hidden');
+      });
+      document.getElementById(`step-${stepName}`).classList.remove('hidden');
+    }
+
+    function toggleLetter(open) {
+      document.getElementById('letter-closed').classList.toggle('hidden', open);
+      document.getElementById('letter-open').classList.toggle('hidden', !open);
+    }
+
+    function triggerCelebrate() {
+      const confetti = document.getElementById('confetti');
+      confetti.classList.remove('hidden');
+      setTimeout(() => confetti.classList.add('hidden'), 4000);
+    }
+
+    function restartApp() {
+      passcode = '';
+      updateDots();
+      toggleLetter(false);
+      showStep('passcode');
+    }
+  </script>
+</body>
+</html>
